@@ -5,6 +5,10 @@
 Zombie::Zombie()
 {
 }
+Zombie::~Zombie()
+{
+    std::cout << name << ": destroyed.\n";
+}
 
 void Zombie::announce()
 {

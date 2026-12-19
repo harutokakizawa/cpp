@@ -24,8 +24,8 @@ int main(int argc, char *argv[])
 {
     if (argc != 4)
     {
-        std::cerr << "Error: invalid number of arguments." << '\n';
-        std::cerr << "Usage: ./replace <filename> <s1> <s2>" << '\n';
+        std::cout << "Error: invalid number of arguments." << '\n';
+        std::cout << "Usage: ./replace <filename> <s1> <s2>" << '\n';
         return (1);
     }
 
@@ -36,14 +36,14 @@ int main(int argc, char *argv[])
 
     if (s1.empty())
     {
-        std::cerr << "s1 must not be empty." << '\n';
+        std::cout << "s1 must not be empty." << '\n';
         return (1);
     }
 
     std::ifstream fin(inputFilename.c_str());
     if (!fin)
     {
-        std::cerr << "Failed to open a file." << '\n';
+        std::cout << "Failed to open a file." << '\n';
         return (1);
     }
 
@@ -55,13 +55,24 @@ int main(int argc, char *argv[])
         if (!fin.eof())
             content += '\n';
     }
+    if (fin.bad())
+    {
+        std::cout << "Failed to load a file." << '\n';
+        return (1);
+    }
 
     std::ofstream fout(outputFilename.c_str());
     if (!fout)
     {
-        std::cerr << "Failed to open a file." << '\n';
+        std::cout << "Failed to open a file." << '\n';
         return (1);
     }
 
     fout << replaceAll(content, s1, s2);
+    if(!fout)
+    {
+        std::cout << "Failed to write a file." << '\n';
+        return (1);
+    }
+    return (0);
 }
