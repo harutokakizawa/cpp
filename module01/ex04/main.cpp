@@ -69,7 +69,8 @@ int main(int argc, char *argv[])
     }
 
     fout << replaceAll(content, s1, s2);
-    if(!fout)
+    fout.close();
+    if (!fout)
     {
         std::cout << "Failed to write a file." << '\n';
         return (1);
