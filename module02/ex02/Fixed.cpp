@@ -76,30 +76,30 @@ bool Fixed::operator!=(const Fixed &right) const
     return rawBits != right.rawBits;
 }
 
-Fixed Fixed::operator+(const Fixed &right)
+Fixed Fixed::operator+(const Fixed &right) const
 {
     Fixed result;
     result.rawBits = rawBits + right.rawBits;
     return (result);
 }
 
-Fixed Fixed::operator-(const Fixed &right)
+Fixed Fixed::operator-(const Fixed &right) const
 {
     Fixed result;
     result.rawBits = rawBits - right.rawBits;
     return (result);
 }
 
-Fixed Fixed::operator*(const Fixed &right)
+Fixed Fixed::operator*(const Fixed &right) const
 {
     Fixed result;
     result.rawBits = (rawBits * right.rawBits) >> fractionalBits;
     return (result);
 }
 
-Fixed Fixed::operator/(const Fixed &right)
+Fixed Fixed::operator/(const Fixed &right) const
 {
-    
+
     Fixed result;
     result.rawBits = (rawBits << fractionalBits) / right.rawBits;
     return (result);

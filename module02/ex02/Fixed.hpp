@@ -29,10 +29,10 @@ public:
     bool operator!=(const Fixed &right) const;
     bool operator==(const Fixed &right) const;
 
-    Fixed operator+(const Fixed &right);
-    Fixed operator-(const Fixed &right);
-    Fixed operator*(const Fixed &right);
-    Fixed operator/(const Fixed &right);
+    Fixed operator+(const Fixed &right) const;
+    Fixed operator-(const Fixed &right) const;
+    Fixed operator*(const Fixed &right) const;
+    Fixed operator/(const Fixed &right) const;
 
     Fixed &operator++();
     Fixed operator++(int);
