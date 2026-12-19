@@ -21,8 +21,13 @@ bool PhoneBook::addContact()
 		return (false);
 	if (!inputForm("Nickname: ", input) || (!contact.setNickname(input)))
 		return (false);
-	if (!inputForm("Phone number: ", input) || (!contact.setPhoneNumber(input)))
-		return (false);
+	while (true)
+	{
+		if (!inputForm("Phone number: ", input))
+			return (false);
+		if (contact.setPhoneNumber(input))
+			break;
+	}
 	if (!inputForm("Darkest Secret: ", input) || (!contact.setDarkestSecret(input)))
 		return (false);
 
@@ -70,41 +75,36 @@ bool PhoneBook::parseIndex(const std::string &input, int &index)
 {
 	if (input.empty())
 		return (false);
+
 	std::istringstream stream(input);
 	if (!(stream >> index) || !(stream >> std::ws).eof())
-	{
-		std::cout << "Invalid index.\n";
 		return (false);
-	}
-	if (index < 0 || index > 7)
-	{
-		std::cout << "Invalid index.\n";
+	if (index < 0 || index >= contactCount)
 		return (false);
-	}
 	return (true);
 }
 
 void PhoneBook::searchContact()
 {
-	printAllContacts();
 	if (contactCount == 0)
 	{
 		std::cout << "No contacts.\n";
 		return;
 	}
+
+	printAllContacts();
+
 	std::string input;
-	if (!inputForm("Search index: ", input))
-	{
-		std::cout << "Failed.\n";
-		return;
-	}
 	int index;
-	if (!parseIndex(input, index))
+
+	while (true)
+	{
 		if (!inputForm("Search index: ", input))
-		{
-			std::cout << "Error input form.\n";
 			return;
-		}
+		if (parseIndex(input, index))
+			break;
+		std::cout << "Invalid index.\n";
+	}
+
 	printContact(index);
-	return;
 }
