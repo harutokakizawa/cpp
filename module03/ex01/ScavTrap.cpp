@@ -1,6 +1,12 @@
 #include "ScavTrap.hpp"
 #include <iostream>
 
+ScavTrap::ScavTrap()
+    : ClapTrap("default", 100, 50, 20)
+{
+    std::cout << "ScavTrap default constructor called\n";
+}
+
 ScavTrap::ScavTrap(const std::string &name)
     : ClapTrap(name, 100, 50, 20)
 

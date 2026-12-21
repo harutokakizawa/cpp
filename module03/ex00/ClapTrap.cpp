@@ -2,6 +2,19 @@
 #include <string>
 #include <iostream>
 
+ClapTrap::ClapTrap()
+    : name("default"),
+      hitPoints(10),
+      energyPoints(10),
+      attackDamage(0)
+{
+    std::cout << "Default constructor called\n";
+    std::cout << "Name: " << name << std::endl;
+    std::cout << "HP: " << hitPoints << std::endl;
+    std::cout << "Energy: " << energyPoints << std::endl;
+    std::cout << "AttackDMG: " << attackDamage << std::endl;
+}
+
 ClapTrap::ClapTrap(const std::string &name)
     : name(name),
       hitPoints(10),

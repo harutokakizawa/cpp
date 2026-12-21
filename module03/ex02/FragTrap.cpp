@@ -3,6 +3,12 @@
 #include <string>
 #include <iostream>
 
+FragTrap::FragTrap()
+    : ClapTrap("default", 100, 100, 30)
+{
+    std::cout << "FragTrap default constructor called\n";
+}
+
 FragTrap::FragTrap(const std::string &name)
     : ClapTrap(name, 100, 100, 30)
 {

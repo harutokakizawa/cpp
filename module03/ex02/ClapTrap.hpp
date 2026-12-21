@@ -12,6 +12,7 @@ protected:
     unsigned int attackDamage;
 
 public:
+    ClapTrap();
     ClapTrap(const std::string &name);
     ClapTrap(const std::string &name,
              const unsigned int &hitPoints,
