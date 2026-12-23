@@ -11,7 +11,7 @@ public:
     Dog &operator=(const Dog &dog);
     ~Dog();
 
-    virtual void makeSound();
+    virtual void makeSound() const;
 };
 
 #endif

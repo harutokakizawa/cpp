@@ -11,7 +11,7 @@ public:
     WrongCat &operator=(const WrongCat &wrongCat);
     ~WrongCat();
 
-    void makeSound();
+    void makeSound() const;
 };
 
 #endif

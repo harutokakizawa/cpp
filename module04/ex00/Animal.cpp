@@ -31,12 +31,12 @@ Animal::~Animal()
     std::cout << "Animal destructor called\n";
 }
 
-void Animal::makeSound()
+void Animal::makeSound() const
 {
     std::cout << "Some generic animal sound\n";
 }
 
-std::string &Animal::getType()
+const std::string &Animal::getType() const
 {
     return (type);
 }

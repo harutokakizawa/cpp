@@ -15,8 +15,8 @@ public:
     Animal &operator=(const Animal &animal);
     virtual ~Animal();
 
-    virtual void makeSound();
-    std::string &getType();
+    virtual void makeSound() const;
+    const std::string &getType() const;
 };
 
 #endif

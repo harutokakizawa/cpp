@@ -15,8 +15,8 @@ public:
     WrongAnimal &operator=(const WrongAnimal &wrongAnimal);
     ~WrongAnimal();
 
-    void makeSound();
-    std::string &getType();
+    virtual void makeSound() const;
+    const std::string &getType() const;
 };
 
 #endif

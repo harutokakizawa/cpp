@@ -31,12 +31,12 @@ WrongAnimal::~WrongAnimal()
     std::cout << "Wrong animal destructor called\n";
 }
 
-void WrongAnimal::makeSound()
+void WrongAnimal::makeSound() const
 {
     std::cout << "Wrong animal sound\n";
 }
 
-std::string &WrongAnimal::getType()
+const std::string &WrongAnimal::getType() const
 {
     return (type);
 }

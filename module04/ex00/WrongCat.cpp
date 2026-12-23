@@ -27,7 +27,7 @@ WrongCat::~WrongCat()
     std::cout << "Wrong cat destructor called\n";
 }
 
-void WrongCat::makeSound()
+void WrongCat::makeSound() const
 {
     std::cout << "Men Men!\n";
 }

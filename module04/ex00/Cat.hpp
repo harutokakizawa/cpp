@@ -11,7 +11,7 @@ public:
     Cat &operator=(const Cat &cat);
     ~Cat();
 
-    virtual void makeSound();
+    virtual void makeSound() const;
 };
 
 #endif
