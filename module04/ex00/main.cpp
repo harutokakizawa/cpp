@@ -31,6 +31,12 @@ int main()
         Animal *catB = new Cat();
         Cat catC;
         Animal animalA;
+        Cat origin;
+        Cat test;
+
+        std::cout << "\n[Copy]\n";
+        Cat copied(origin);
+        test = origin;
 
         std::cout << "\n[Cat in Cat]\n";
         std::cout << "type: " << catA.getType() << std::endl;
@@ -63,6 +69,12 @@ int main()
         Animal *dogB = new Dog();
         Dog dogC;
         Animal animalA;
+        Dog origin;
+        Dog test;
+
+        std::cout << "\n[Copy]\n";
+        Dog copied(origin);
+        test = origin;
 
         std::cout << "\n[Dog in Dog]\n";
         std::cout << "type: " << dogA.getType() << std::endl;
