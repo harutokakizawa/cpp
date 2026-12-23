@@ -55,7 +55,7 @@ int main()
         animalA.makeSound();
 
         Animal animalB(catC);
-        std::cout << "type: " << animalA.getType() << std::endl;
+        std::cout << "type: " << animalB.getType() << std::endl;
         std::cout << "sound: ";
         animalB.makeSound();
 
@@ -93,7 +93,7 @@ int main()
         animalA.makeSound();
 
         Animal animalB(dogC);
-        std::cout << "type: " << animalA.getType() << std::endl;
+        std::cout << "type: " << animalB.getType() << std::endl;
         std::cout << "sound: ";
         animalB.makeSound();
 
