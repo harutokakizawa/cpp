@@ -28,6 +28,7 @@ int main()
         origin.setIdea(0, "test");
 
         Dog copied(origin);
+        std::cout << "copied:   " << copied.getIdea(0) << '\n';
         copied.setIdea(0, "teeeeeeeest");
 
         std::cout << "original: " << origin.getIdea(0) << '\n';
@@ -46,6 +47,7 @@ int main()
         catOrigin.setIdea(0, "meow meow");
 
         Cat catCopied(catOrigin);
+        std::cout << "copied:   " << catCopied.getIdea(0) << '\n';
         catCopied.setIdea(0, "yah yah");
 
         std::cout << "original: " << catOrigin.getIdea(0) << '\n';
